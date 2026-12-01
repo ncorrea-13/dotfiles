@@ -11,10 +11,11 @@ CURRENT=$(bw --version 2>/dev/null || true)
 }
 
 echo "Installing bw v$LATEST (current: ${CURRENT:-none})..."
-TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
-curl -fLo "$TMP/bw.zip" \
-  "https://github.com/bitwarden/clients/releases/download/cli-v${LATEST}/bw-linux-${LATEST}.zip"
-unzip -o "$TMP/bw.zip" -d ~/.local/bin/
-chmod +x ~/.local/bin/bw
+case "$(uname -m)" in
+  x86_64) ASSET=(--asset bw-bit-linux --asset '^arm64') ;;
+  aarch64|arm64) ASSET=(--asset bw-bit-linux-arm64) ;;
+  *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+esac
+EGET_CONFIG=/dev/null eget bitwarden/clients \
+  --tag "cli-v${LATEST}" "${ASSET[@]}" --to "$HOME/.local/bin/bw"
 echo "Done: $(bw --version)"
