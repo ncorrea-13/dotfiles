@@ -49,16 +49,6 @@
           "ROLBOARD_CAMPAIGN": "2"
         }
       },
-      "utn-mendoza": {
-        "type": "local",
-        "command": [
-          "node",
-          "/home/ncorrea/Projects/things/utnfrm-mcp/dist/index.js"
-        ],
-        "environment": {
-          "UTN_MCP_ASSIGNMENT_SUBMISSIONS_ENABLED": "false"
-        }
-      },
       "tavily": {
         "type": "remote",
         "url": "https://mcp.tavily.com/mcp/?tavilyApiKey={env:TAVILY_API_KEY}",
