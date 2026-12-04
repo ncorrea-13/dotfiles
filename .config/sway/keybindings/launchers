@@ -45,8 +45,8 @@ bindsym $mod+Shift+d exec ~/.config/sway/scripts/scratchpad-toggle.sh concord $c
 # ekphos (obsidian-related)
 bindsym $mod+Shift+o exec $ekphos_cmd
 
-# jocalsend (localsend-alike)
-bindsym $mod+Shift+t exec $jocalsend_cmd
+# termusic
+bindsym $mod+Shift+t exec ~/.config/sway/scripts/scratchpad-toggle.sh termusic $termusic_cmd
 
 # Weather
 bindsym $mod+Shift+w exec $weather_cmd

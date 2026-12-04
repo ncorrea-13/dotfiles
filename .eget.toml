@@ -26,3 +26,6 @@ asset_filters = ["glibc"]
 ["jorgerojas26/lazysql"]
 
 ["zyedidia/eget"]
+
+["mexirica/aptui"]
+asset_filters = [".tar.gz"]

@@ -18,6 +18,12 @@ case "$1" in
     ;;
 esac
 
+if [ -n "${XDG_RUNTIME_DIR:-}" ] &&
+  printf '{"command":%s}\n' "$mpv_command" |
+    socat - "UNIX-CONNECT:$XDG_RUNTIME_DIR/ytglide-mpv.sock" >/dev/null 2>&1; then
+  exit 0
+fi
+
 if playerctl "$1" 2>/dev/null; then
   exit 0
 fi

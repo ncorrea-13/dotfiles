@@ -14,8 +14,8 @@ bindsym --input-device=$keypad KP_Add exec wpctl set-volume @DEFAULT_AUDIO_SINK@
 bindsym --input-device=$keypad KP_Enter exec sh -c 'pactl set-source-mute @DEFAULT_SOURCE@ 1; wpctl set-mute @DEFAULT_AUDIO_SINK@ 1'
 
 # Row 2: *, 9, 6, 3, .
-# Terminal
-bindsym --input-device=$keypad KP_Multiply exec $term
+# termusic
+bindsym --input-device=$keypad KP_Multiply exec ~/.config/sway/scripts/scratchpad-toggle.sh termusic $termusic_cmd
 # ncspot
 bindsym --input-device=$keypad KP_9 exec ~/.config/sway/scripts/scratchpad-toggle.sh ncspot $ncspot_cmd
 bindsym --input-device=$keypad KP_Prior exec ~/.config/sway/scripts/scratchpad-toggle.sh ncspot $ncspot_cmd
