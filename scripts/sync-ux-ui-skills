@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Install or update the UX/UI kit and expose its skills to OpenCode.
+set -euo pipefail
+
+REPO="https://github.com/plugin87/ux-ui-agent-skills.git"
+KIT_DIR="${HOME}/.agents/kits/ux-ui-agent-skills"
+SKILLS_DIR="${HOME}/.agents/skills"
+OPENCODE_SKILLS_DIR="${HOME}/.config/opencode/skills"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+log() { printf 'sync-ux-ui-skills: %s\n' "$*"; }
+
+git clone --depth 1 "$REPO" "$TMP_DIR/source"
+[[ -d "$TMP_DIR/source/.claude/skills" ]] || {
+  log "upstream clone has no .claude/skills directory"
+  exit 1
+}
+
+mkdir -p "$KIT_DIR" "$SKILLS_DIR"
+rsync -a --delete \
+  --exclude=node_modules --exclude=.git \
+  "$TMP_DIR/source/" "$KIT_DIR/"
+
+# Keep local environment paths documented across upstream kit updates.
+if ! rg -qF '<!-- local-playwright-setup -->' "$KIT_DIR/AGENTS.md"; then
+  cat >> "$KIT_DIR/AGENTS.md" <<'EOF'
+
+## Local Playwright setup
+
+Playwright is installed in `~/.agents/kits/ux-ui-agent-skills/node_modules/`.
+Its Chromium builds are stored in `~/.cache/ms-playwright/`. Run
+`~/Projects/things/dotfiles/scripts/sync-ux-ui-skills` to install or update the
+kit, its dependencies, and Chromium. Use `~/Projects/things/dotfiles/scripts/ux-ui-verify`
+to run the kit gates with the installed Chromium.
+
+<!-- local-playwright-setup -->
+EOF
+fi
+
+# Let the gates use the Chromium installed by Playwright instead of system Chrome.
+while IFS= read -r file; do
+  sed -i "s|chromium.launch({ channel: 'chrome' })|chromium.launch(process.env.DS_CHROME_PATH ? { executablePath: process.env.DS_CHROME_PATH } : { channel: 'chrome' })|g" "$file"
+done < <(rg -l -F "chromium.launch({ channel: 'chrome' })" "$KIT_DIR/scripts" || true)
+
+# Keep the local contrast correction used by the kit's own example gate.
+MISC="$KIT_DIR/examples/component-states/misc.html"
+if [[ -f "$MISC" ]]; then
+  sed -i \
+    -e 's|\.val{font-size:var(--text-sm);color:var(--color-text-secondary)}|.val{font-size:var(--text-sm);color:var(--color-text-primary)}|' \
+    -e 's|input\[type=range\]{inline-size:100%;accent-color:var(--color-action-primary);height:1.5rem}|input[type=range]{inline-size:100%;accent-color:var(--color-action-primary);height:1.5rem;color:var(--color-text-primary);background:var(--color-surface-page)}|' \
+    "$MISC"
+fi
+
+# Install locked kit dependencies locally so its gates can resolve Playwright.
+npm ci --prefix "$KIT_DIR" --include=dev --no-audit --no-fund --loglevel=error
+"$KIT_DIR/node_modules/.bin/playwright" install chromium
+
+# OpenCode skills may be installed separately from the kit. Point their kit
+# references at the shared installation instead of resolving from each skill.
+if [[ -d "$OPENCODE_SKILLS_DIR" ]]; then
+  while IFS= read -r file; do
+    sed -i "s|\${CLAUDE_SKILL_DIR}/../../../|${KIT_DIR}/|g" "$file"
+  done < <(rg -l -F '${CLAUDE_SKILL_DIR}/../../../' "$OPENCODE_SKILLS_DIR" --glob 'SKILL.md' || true)
+fi
+
+for skill_dir in "$KIT_DIR"/.claude/skills/*/; do
+  [[ -f "$skill_dir/SKILL.md" ]] || continue
+  name="$(basename "$skill_dir")"
+  dest="$SKILLS_DIR/$name"
+
+  while IFS= read -r file; do
+    sed -i "s|\${CLAUDE_SKILL_DIR}|$skill_dir|g" "$file"
+  done < <(rg -l -F '${CLAUDE_SKILL_DIR}' "$skill_dir" || true)
+
+  if [[ -e "$dest" && ! -L "$dest" ]]; then
+    log "skipping $name: existing non-symlink skill left untouched"
+    continue
+  fi
+  ln -sfn "$skill_dir" "$dest"
+done
+
+log "kit updated; Playwright and Chromium installed; skills linked"
