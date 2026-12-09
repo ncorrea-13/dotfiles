@@ -369,7 +369,7 @@
           "x": 0,
           "y": 0,
           "w": 8,
-          "h": 3,
+          "h": 2,
           "options": {
             "status": false,
             "weather": true
@@ -381,7 +381,7 @@
           "x": 8,
           "y": 0,
           "w": 4,
-          "h": 3,
+          "h": 2,
           "options": {
             "mode": "daily"
           }
@@ -390,9 +390,9 @@
           "id": "media",
           "type": "media",
           "x": 0,
-          "y": 3,
+          "y": 2,
           "w": 12,
-          "h": 3,
+          "h": 4,
           "options": {}
         }
       ]
