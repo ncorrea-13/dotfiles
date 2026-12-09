@@ -5,7 +5,8 @@
       "codex",
       "antigravity",
       "grok",
-      "vibe"
+      "vibe",
+      "opencode"
     ],
     "rotate": true,
     "pageSize": 2,
@@ -176,7 +177,7 @@
   },
   "opencode": {
     "phoneApprovals": false,
-    "sessions": false,
+    "sessions": true,
     "timeoutSec": 90,
     "onlyWhenAway": false,
     "alwaysCountdownSec": 10,
@@ -193,14 +194,14 @@
         {
           "id": "clock",
           "type": "clock",
-          "x": 0,
-          "y": 0,
-          "w": 4,
+          "x": 5,
+          "y": 3,
+          "w": 7,
           "h": 3,
           "options": {
-            "status": true,
+            "status": false,
             "weather": true,
-            "date": true,
+            "date": false,
             "align": "center"
           }
         },
@@ -237,32 +238,21 @@
         {
           "id": "stat",
           "type": "stat",
-          "x": 6,
-          "y": 3,
-          "w": 3,
-          "h": 2,
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 1,
           "options": {
             "metric": "cpu"
           }
         },
         {
-          "id": "stat-2",
-          "type": "stat",
-          "x": 6,
-          "y": 5,
-          "w": 3,
-          "h": 1,
-          "options": {
-            "metric": "gpu"
-          }
-        },
-        {
           "id": "stat-3",
           "type": "stat",
-          "x": 9,
-          "y": 3,
-          "w": 3,
-          "h": 2,
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "h": 1,
           "options": {
             "metric": "ram"
           }
@@ -270,9 +260,9 @@
         {
           "id": "stat-4",
           "type": "stat",
-          "x": 9,
-          "y": 5,
-          "w": 3,
+          "x": 0,
+          "y": 2,
+          "w": 2,
           "h": 1,
           "options": {
             "metric": "net"
@@ -283,9 +273,20 @@
           "type": "media",
           "x": 0,
           "y": 3,
-          "w": 6,
+          "w": 5,
           "h": 3,
           "options": {}
+        },
+        {
+          "id": "opencode-usage",
+          "type": "html",
+          "x": 2,
+          "y": 0,
+          "w": 2,
+          "h": 3,
+          "options": {
+            "html": "<style>\n*{box-sizing:border-box}\nhtml,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;color:#e8edf2;font-family:Roboto,\"Segoe UI\",system-ui,sans-serif}\n.q-card{--q:#2dd4bf;display:flex;flex-direction:column;width:100%;height:100%;min-width:0;overflow:hidden;padding:10px 14px;border:1px solid #263238;border-radius:18px;background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--q) 13%,transparent),transparent 70%),#111819;container-type:size}\n.q-head{display:flex;align-items:baseline;gap:8px;min-width:0}\n.q-logo{align-self:center;width:16px;height:20px;flex:none}\n.q-name{font-size:15px;font-weight:700}\n.q-plan{padding:2px 8px;border-radius:7px;background:color-mix(in srgb,var(--q) 15%,transparent);color:var(--q);font-size:11px;font-weight:600;white-space:nowrap}\n.q-rings{display:flex;flex:1;justify-content:center;align-items:center;min-height:0}\n.q-ring{display:flex;align-items:center;justify-content:center;width:100%;height:100%}\n.q-dial{position:relative;width:min(78cqh,124px);max-width:100%;aspect-ratio:1}\n.q-dial svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}\n.q-dial .bg,.q-dial .fg{fill:none;stroke-width:9}\n.q-dial .bg{stroke:rgba(255,255,255,.08)}\n.q-dial .fg{stroke:var(--q);stroke-linecap:round;transition:stroke-dashoffset .8s ease;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--q) 50%,transparent))}\n.q-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;letter-spacing:-.02em}\n.q-pct small{margin-left:1px;color:#87939d;font-size:.45em}\n@media(prefers-reduced-motion:reduce){.q-dial .fg{transition:none}}\n</style>\n<div class=\"q-card\" id=\"card\" aria-live=\"polite\" aria-label=\"OpenCode, uso del límite diario\">\n  <div class=\"q-head\"><svg class=\"q-logo\" viewBox=\"0 0 240 300\" aria-hidden=\"true\"><path d=\"M180 240H60V120H180V240Z\" fill=\"#EEEEEE\" fill-opacity=\"0.28\"/><path d=\"M180 60H60V240H180V60ZM240 300H0V0H240V300Z\" fill=\"#EEEEEE\"/></svg><span class=\"q-name\">OpenCode</span></div>\n  <div class=\"q-rings\"><div class=\"q-ring\"><div class=\"q-dial\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle class=\"bg\" cx=\"50\" cy=\"50\" r=\"42\"></circle><circle id=\"dailyArc\" class=\"fg\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"263.9\" stroke-dashoffset=\"263.9\"></circle></svg><div class=\"q-pct\"><span id=\"dailyPct\">…</span><small>%</small></div></div></div></div>\n</div>\n<script>\n(function(){\n  var key=\"opencode-usage\",refreshId=\"opencode-usage-refresh\",circumference=2*Math.PI*42;\n  var card=document.getElementById(\"card\"),percent=document.getElementById(\"dailyPct\"),arc=document.getElementById(\"dailyArc\");\n  function render(pushed){\n    var item=pushed&&pushed[key],data=item&&item.data;\n    if(!data)return;\n    if(data.status===\"error\"){\n      percent.textContent=\"!\";arc.setAttribute(\"stroke-dashoffset\",String(circumference));return;\n    }\n    var used=Math.max(0,Number(data.daily)||0),limit=Math.max(1,Number(data.dailyLimit)||1000000);\n    var value=Math.round(used/limit*100),shown=Math.min(value,100);\n    percent.textContent=String(value);\n    arc.setAttribute(\"stroke-dashoffset\",String(circumference*(1-shown/100)));\n    card.setAttribute(\"aria-label\",\"OpenCode: \"+value+\"% del límite diario de \"+limit.toLocaleString(\"es-AR\")+\" tokens\");\n  }\n  phonebox.on(\"push\",render);\n  phonebox.run(refreshId);\n  var timer=setInterval(function(){phonebox.run(refreshId)},60000);\n  addEventListener(\"pagehide\",function(){clearInterval(timer)});\n})();\n</script>"
+          }
         }
       ]
     },
@@ -691,6 +692,14 @@
       "color": "#0ea5e9",
       "cmd": "/home/ncorrea/.local/bin/focus-or-run",
       "args": "localsend /home/ncorrea/.local/bin/localsend",
+      "toggle": false
+    },
+    {
+      "id": "opencode-usage-refresh",
+      "label": "Refresh OpenCode usage",
+      "icon": "monitor",
+      "color": "#2dd4bf",
+      "cmd": "/home/ncorrea/Projects/things/dotfiles/scripts/phonebox-opencode-usage",
       "toggle": false
     }
   ],

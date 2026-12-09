@@ -21,4 +21,4 @@ include ~/.config/sway/bar/waybar
 include /etc/sway/config.d/*
 
 # PhoneBox: desk panel agent (settings at http://127.0.0.1:8765)
-exec ~/.local/share/PhoneBox/app/PhoneBoxAgent
+exec /usr/bin/env PATH=/home/ncorrea/.local/share/mise/shims:/home/ncorrea/.cargo/bin:/home/ncorrea/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games /home/ncorrea/.local/share/PhoneBox/app/PhoneBoxAgent
