@@ -19,3 +19,6 @@ include ~/.config/sway/keybindings/notifications
 include ~/.config/sway/bar/waybar
 
 include /etc/sway/config.d/*
+
+# PhoneBox: desk panel agent (settings at http://127.0.0.1:8765)
+exec ~/.local/share/PhoneBox/app/PhoneBoxAgent
