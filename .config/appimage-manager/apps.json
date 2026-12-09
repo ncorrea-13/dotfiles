@@ -13,7 +13,8 @@
       "repo": "localsend/localsend",
       "asset_pattern": "AppImage",
       "prerelease": false,
-      "category": "Network"
+      "category": "Network",
+      "asset_exclude": "zsync"
     },
     {
       "name": "obsidian",
