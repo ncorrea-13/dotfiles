@@ -68,3 +68,24 @@ alias dock-off='rc rc-service docker stop'
 # rclone
 alias onedrive-on='rclone --vfs-cache-mode writes mount OneDrive: ~/Drive &'
 alias onedrive-off='umount ~/Drive'
+
+work-on() {
+  local mp="$HOME/Work"
+  mkdir -p "$mp"
+  if mountpoint -q "$mp"; then
+    echo "work ya montado en $mp"
+    return 0
+  fi
+  sshfs vm:/home/nicolas/VM "$mp" \
+    -o reconnect,ServerAliveInterval=15,IdentityFile=$HOME/.ssh/id_ed25519-mint \
+    && echo "work montado en $mp"
+}
+
+work-off() {
+  local mp="$HOME/Work"
+  if ! mountpoint -q "$mp"; then
+    echo "work no está montado"
+    return 0
+  fi
+  fusermount3 -u "$mp" && echo "work desmontado"
+}
