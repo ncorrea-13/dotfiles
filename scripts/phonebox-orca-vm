@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Publish Orca VM terminal summaries to PhoneBox."""
+import json
+import pathlib
+import subprocess
+import urllib.error
+import urllib.request
+
+CONFIG = pathlib.Path.home() / ".config/PhoneBox/config.json"
+ORCA = pathlib.Path.home() / ".config/orca/linux-orca-cli-shim/orca"
+PUSH_URL = "http://127.0.0.1:8765/api/push/orca-vm?ttl=120"
+
+
+def terminals():
+    result = subprocess.run(
+        [str(ORCA), "terminal", "list", "--environment", "vm", "--json"],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    response = json.loads(result.stdout)
+    return [
+        {
+            "title": str(item.get("title") or "Terminal"),
+            "repo": pathlib.Path(item.get("worktreePath") or "").name,
+            "agent": str(item.get("agentIdentity") or ""),
+            "lastOutputAt": int(item.get("lastOutputAt") or 0),
+            "connected": bool(item.get("connected")),
+        }
+        for item in response["result"]["terminals"]
+    ]
+
+
+def push(token, payload):
+    request = urllib.request.Request(
+        PUSH_URL,
+        data=json.dumps(payload).encode(),
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=5) as response:
+        response.read()
+
+
+def main():
+    token = json.loads(CONFIG.read_text()).get("lan", {}).get("webhookToken")
+    if not token:
+        raise SystemExit("PhoneBox webhook token is missing")
+
+    try:
+        items = terminals()
+        payload = {"status": "ready", "terminals": items}
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        payload = {"status": "error", "terminals": []}
+
+    try:
+        push(token, payload)
+    except (OSError, urllib.error.URLError) as error:
+        raise SystemExit(f"PhoneBox push failed: {error}") from error
+
+
+if __name__ == "__main__":
+    main()

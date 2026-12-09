@@ -194,9 +194,9 @@
         {
           "id": "clock",
           "type": "clock",
-          "x": 5,
+          "x": 6,
           "y": 3,
-          "w": 7,
+          "w": 6,
           "h": 3,
           "options": {
             "status": false,
@@ -273,9 +273,12 @@
           "type": "media",
           "x": 0,
           "y": 3,
-          "w": 5,
+          "w": 6,
           "h": 3,
-          "options": {}
+          "options": {
+            "align": "center",
+            "volume": false
+          }
         },
         {
           "id": "opencode-usage",
@@ -285,10 +288,19 @@
           "w": 2,
           "h": 3,
           "options": {
-            "html": "<style>\n*{box-sizing:border-box}\nhtml,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;color:#e8edf2;font-family:Roboto,\"Segoe UI\",system-ui,sans-serif}\n.q-card{--q:#2dd4bf;display:flex;flex-direction:column;width:100%;height:100%;min-width:0;overflow:hidden;padding:10px 14px;border:1px solid #263238;border-radius:18px;background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--q) 13%,transparent),transparent 70%),#111819;container-type:size}\n.q-head{display:flex;align-items:baseline;gap:8px;min-width:0}\n.q-logo{align-self:center;width:16px;height:20px;flex:none}\n.q-name{font-size:15px;font-weight:700}\n.q-plan{padding:2px 8px;border-radius:7px;background:color-mix(in srgb,var(--q) 15%,transparent);color:var(--q);font-size:11px;font-weight:600;white-space:nowrap}\n.q-rings{display:flex;flex:1;justify-content:center;align-items:center;min-height:0}\n.q-ring{display:flex;align-items:center;justify-content:center;width:100%;height:100%}\n.q-dial{position:relative;width:min(78cqh,124px);max-width:100%;aspect-ratio:1}\n.q-dial svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}\n.q-dial .bg,.q-dial .fg{fill:none;stroke-width:9}\n.q-dial .bg{stroke:rgba(255,255,255,.08)}\n.q-dial .fg{stroke:var(--q);stroke-linecap:round;transition:stroke-dashoffset .8s ease;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--q) 50%,transparent))}\n.q-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;letter-spacing:-.02em}\n.q-pct small{margin-left:1px;color:#87939d;font-size:.45em}\n@media(prefers-reduced-motion:reduce){.q-dial .fg{transition:none}}\n</style>\n<div class=\"q-card\" id=\"card\" aria-live=\"polite\" aria-label=\"OpenCode, uso del límite diario\">\n  <div class=\"q-head\"><svg class=\"q-logo\" viewBox=\"0 0 240 300\" aria-hidden=\"true\"><path d=\"M180 240H60V120H180V240Z\" fill=\"#EEEEEE\" fill-opacity=\"0.28\"/><path d=\"M180 60H60V240H180V60ZM240 300H0V0H240V300Z\" fill=\"#EEEEEE\"/></svg><span class=\"q-name\">OpenCode</span></div>\n  <div class=\"q-rings\"><div class=\"q-ring\"><div class=\"q-dial\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle class=\"bg\" cx=\"50\" cy=\"50\" r=\"42\"></circle><circle id=\"dailyArc\" class=\"fg\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"263.9\" stroke-dashoffset=\"263.9\"></circle></svg><div class=\"q-pct\"><span id=\"dailyPct\">…</span><small>%</small></div></div></div></div>\n</div>\n<script>\n(function(){\n  var key=\"opencode-usage\",refreshId=\"opencode-usage-refresh\",circumference=2*Math.PI*42;\n  var card=document.getElementById(\"card\"),percent=document.getElementById(\"dailyPct\"),arc=document.getElementById(\"dailyArc\");\n  function render(pushed){\n    var item=pushed&&pushed[key],data=item&&item.data;\n    if(!data)return;\n    if(data.status===\"error\"){\n      percent.textContent=\"!\";arc.setAttribute(\"stroke-dashoffset\",String(circumference));return;\n    }\n    var used=Math.max(0,Number(data.daily)||0),limit=Math.max(1,Number(data.dailyLimit)||1000000);\n    var value=Math.round(used/limit*100),shown=Math.min(value,100);\n    percent.textContent=String(value);\n    arc.setAttribute(\"stroke-dashoffset\",String(circumference*(1-shown/100)));\n    card.setAttribute(\"aria-label\",\"OpenCode: \"+value+\"% del límite diario de \"+limit.toLocaleString(\"es-AR\")+\" tokens\");\n  }\n  phonebox.on(\"push\",render);\n  phonebox.run(refreshId);\n  var timer=setInterval(function(){phonebox.run(refreshId)},60000);\n  addEventListener(\"pagehide\",function(){clearInterval(timer)});\n})();\n</script>"
+            "html": "<style>\n  * {\n    box-sizing: border-box;\n  }\n  html,\n  body {\n    width: 100%;\n    height: 100%;\n    margin: 0;\n    overflow: hidden;\n    background: transparent;\n    color: #e8edf2;\n    font-family: Roboto, \"Segoe UI\", system-ui, sans-serif;\n  }\n  .q-card {\n    --q: #2dd4bf;\n    display: flex;\n    flex-direction: column;\n    width: 100%;\n    height: 100%;\n    min-width: 0;\n    overflow: hidden;\n    padding: 10px 14px;\n    border: 1px solid rgba(255, 255, 255, 0.12); /* opcional: o \"none\" si no querés borde */\n    border-radius: 18px;\n    background: radial-gradient(\n      90% 70% at 50% 0%,\n      color-mix(in srgb, var(--q) 13%, transparent),\n      transparent 70%\n    );\n    container-type: size;\n  }\n  .q-head {\n    display: flex;\n    align-items: baseline;\n    gap: 8px;\n    min-width: 0;\n  }\n  .q-logo {\n    align-self: center;\n    width: 16px;\n    height: 20px;\n    flex: none;\n  }\n  .q-name {\n    font-size: 15px;\n    font-weight: 700;\n  }\n  .q-plan {\n    padding: 2px 8px;\n    border-radius: 7px;\n    background: color-mix(in srgb, var(--q) 15%, transparent);\n    color: var(--q);\n    font-size: 11px;\n    font-weight: 600;\n    white-space: nowrap;\n  }\n  .q-rings {\n    display: flex;\n    flex: 1;\n    justify-content: center;\n    align-items: center;\n    min-height: 0;\n  }\n  .q-ring {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 100%;\n    height: 100%;\n  }\n  .q-dial {\n    position: relative;\n    width: min(78cqh, 124px);\n    max-width: 100%;\n    aspect-ratio: 1;\n  }\n  .q-dial svg {\n    width: 100%;\n    height: 100%;\n    transform: rotate(-90deg);\n    overflow: visible;\n  }\n  .q-dial .bg,\n  .q-dial .fg {\n    fill: none;\n    stroke-width: 9;\n  }\n  .q-dial .bg {\n    stroke: rgba(255, 255, 255, 0.08);\n  }\n  .q-dial .fg {\n    stroke: var(--q);\n    stroke-linecap: round;\n    transition: stroke-dashoffset 0.8s ease;\n    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--q) 50%, transparent));\n  }\n  .q-pct {\n    position: absolute;\n    inset: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 28px;\n    font-weight: 500;\n    letter-spacing: -0.02em;\n  }\n  .q-pct small {\n    margin-left: 1px;\n    color: #87939d;\n    font-size: 0.45em;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    .q-dial .fg {\n      transition: none;\n    }\n  }\n</style>\n<div\n  class=\"q-card\"\n  id=\"card\"\n  aria-live=\"polite\"\n  aria-label=\"OpenCode, uso del límite diario\"\n>\n  <div class=\"q-head\">\n    <svg class=\"q-logo\" viewBox=\"0 0 240 300\" aria-hidden=\"true\">\n      <path d=\"M180 240H60V120H180V240Z\" fill=\"#EEEEEE\" fill-opacity=\"0.28\" />\n      <path\n        d=\"M180 60H60V240H180V60ZM240 300H0V0H240V300Z\"\n        fill=\"#EEEEEE\"\n      /></svg\n    ><span class=\"q-name\">OpenCode</span>\n  </div>\n  <div class=\"q-rings\">\n    <div class=\"q-ring\">\n      <div class=\"q-dial\">\n        <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n          <circle class=\"bg\" cx=\"50\" cy=\"50\" r=\"42\"></circle>\n          <circle\n            id=\"dailyArc\"\n            class=\"fg\"\n            cx=\"50\"\n            cy=\"50\"\n            r=\"42\"\n            stroke-dasharray=\"263.9\"\n            stroke-dashoffset=\"263.9\"\n          ></circle>\n        </svg>\n        <div class=\"q-pct\"><span id=\"dailyPct\">…</span><small>%</small></div>\n      </div>\n    </div>\n  </div>\n</div>\n<script>\n  (function () {\n    var key = \"opencode-usage\",\n      refreshId = \"opencode-usage-refresh\",\n      circumference = 2 * Math.PI * 42;\n    var card = document.getElementById(\"card\"),\n      percent = document.getElementById(\"dailyPct\"),\n      arc = document.getElementById(\"dailyArc\");\n    function render(pushed) {\n      var item = pushed && pushed[key],\n        data = item && item.data;\n      if (!data) return;\n      if (data.status === \"error\") {\n        percent.textContent = \"!\";\n        arc.setAttribute(\"stroke-dashoffset\", String(circumference));\n        return;\n      }\n      var used = Math.max(0, Number(data.daily) || 0),\n        limit = Math.max(1, Number(data.dailyLimit) || 1000000);\n      var value = Math.round((used / limit) * 100),\n        shown = Math.min(value, 100);\n      percent.textContent = String(value);\n      arc.setAttribute(\n        \"stroke-dashoffset\",\n        String(circumference * (1 - shown / 100)),\n      );\n      card.setAttribute(\n        \"aria-label\",\n        \"OpenCode: \" +\n          value +\n          \"% del límite diario de \" +\n          limit.toLocaleString(\"es-AR\") +\n          \" tokens\",\n      );\n    }\n    phonebox.on(\"push\", render);\n    phonebox.run(refreshId);\n    var timer = setInterval(function () {\n      phonebox.run(refreshId);\n    }, 60000);\n    addEventListener(\"pagehide\", function () {\n      clearInterval(timer);\n    });\n  })();\n</script>\n"
           }
         }
-      ]
+      ],
+      "photoBg": {
+        "enabled": true,
+        "dim": 45,
+        "blur": 0,
+        "source": "image",
+        "cropX": 50,
+        "cropY": 50,
+        "cropZoom": 100
+      }
     },
     {
       "id": "work",
@@ -297,25 +309,35 @@
       "enabled": true,
       "widgets": [
         {
-          "id": "github",
-          "type": "github",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 3,
-          "options": {
-            "notifications": true
-          }
-        },
-        {
           "id": "sessions",
           "type": "sessions",
           "x": 0,
           "y": 3,
           "w": 12,
           "h": 3
+        },
+        {
+          "id": "orca-vm",
+          "type": "html",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "options": {
+            "html": "<style>\n*{box-sizing:border-box}\nhtml,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;color:#e8edf2;font-family:Roboto,\"Segoe UI\",system-ui,sans-serif}\n.panel{display:flex;flex-direction:column;width:100%;height:100%;min-width:0;overflow:hidden;padding:6px 8px;background:transparent}\n.w-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 4px 8px}\n.s-label{font-size:13px;font-weight:600}\n.w-sum{color:#9aa5b1;font-size:11px;white-space:nowrap}\n.s-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;align-content:stretch;flex:1;gap:2px;min-height:0;overflow:auto}\n.sess{display:flex;align-items:center;gap:8px;min-width:0;min-height:32px;padding:3px 6px;border-radius:8px}\n.st{width:7px;height:7px;flex:none;border-radius:50%;background:#77808a}\n.st.connected{background:#4caf82}\n.tl{width:18px;flex:none;color:#aeb7c2;font-size:14px;text-align:center}\n.tl.opencode{color:#d97757}\n.sess-main{display:flex;flex:1;flex-direction:column;min-width:0;gap:2px}\n.nm{overflow:hidden;font-size:12px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}\n.sess-meta,.ds{color:#9aa5b1;font-size:10px;white-space:nowrap}\n.sess-meta{overflow:hidden;text-overflow:ellipsis}\n.ds{flex:none}\n.empty{margin:auto;color:#9aa5b1;font-size:12px;text-align:center}\n</style>\n<div class=\"panel\" aria-live=\"polite\" aria-label=\"Sesiones de Orca en VM\">\n  <div class=\"w-head\"><span class=\"s-label\">Orca · VM</span><span class=\"w-sum\" id=\"summary\">Consultando…</span></div>\n  <div class=\"s-list\" id=\"list\" role=\"list\" tabindex=\"0\" aria-label=\"Sesiones de Orca en VM\"><div class=\"empty\">Consultando terminales</div></div>\n</div>\n<script>\n(function(){\n  var key=\"orca-vm\",refreshId=\"orca-vm-refresh\";\n  var summary=document.getElementById(\"summary\"),list=document.getElementById(\"list\");\n  function age(timestamp){\n    var minutes=Math.max(0,Math.floor((Date.now()-timestamp)/60000));\n    if(minutes<1)return \"ahora\";\n    if(minutes<60)return minutes+\"m\";\n    var hours=Math.floor(minutes/60);\n    if(hours<24)return hours+\"h\"+(minutes%60?\" \"+minutes%60+\"m\":\"\");\n    return Math.floor(hours/24)+\"d\";\n  }\n  function render(items){\n    var data=items&&items[key]&&items[key].data;\n    if(!data)return;\n    list.replaceChildren();\n    if(data.status!==\"ready\"){\n      summary.textContent=\"Sin conexión\";\n      list.innerHTML=\"<div class=\\\"empty\\\">No se pudo consultar Orca en VM</div>\";\n      return;\n    }\n    var terminals=Array.isArray(data.terminals)?data.terminals:[];\n    summary.textContent=terminals.length+\" \"+(terminals.length===1?\"sesión\":\"sesiones\");\n    if(!terminals.length){\n      list.innerHTML=\"<div class=\\\"empty\\\">No hay sesiones abiertas en VM</div>\";\n      return;\n    }\n    terminals.sort(function(a,b){return b.lastOutputAt-a.lastOutputAt}).forEach(function(item){\n      var row=document.createElement(\"div\"),state=document.createElement(\"span\"),agent=document.createElement(\"span\");\n      var main=document.createElement(\"span\"),name=document.createElement(\"span\"),meta=document.createElement(\"span\"),activity=document.createElement(\"span\");\n      row.className=\"sess\";row.setAttribute(\"role\",\"listitem\");\n      state.className=\"st\"+(item.connected?\" connected\":\"\");\n      agent.className=\"tl\"+(item.agent===\"opencode\"?\" opencode\":\"\");\n      agent.textContent=item.agent===\"opencode\"?\"◈\":\"·\";\n      main.className=\"sess-main\";name.className=\"nm\";meta.className=\"sess-meta\";activity.className=\"ds\";\n      name.textContent=item.repo||\"VM\";\n      meta.textContent=\"VM\"+(item.agent?\" · \"+item.agent:\"\");\n      activity.textContent=item.lastOutputAt?age(item.lastOutputAt):\"—\";\n      main.append(name,meta);row.append(state,agent,main,activity);list.append(row);\n    });\n  }\n  phonebox.on(\"push\",render);\n  phonebox.run(refreshId);\n  var timer=setInterval(function(){phonebox.run(refreshId)},60000);\n  addEventListener(\"pagehide\",function(){clearInterval(timer)});\n})();\n</script>",
+            "transparent": true
+          }
         }
-      ]
+      ],
+      "photoBg": {
+        "enabled": true,
+        "dim": 45,
+        "blur": 0,
+        "source": "image",
+        "cropX": 50,
+        "cropY": 50,
+        "cropZoom": 100
+      }
     },
     {
       "id": "deck",
@@ -335,7 +357,16 @@
             "transparent": true
           }
         }
-      ]
+      ],
+      "photoBg": {
+        "enabled": true,
+        "dim": 45,
+        "blur": 0,
+        "source": "image",
+        "cropX": 50,
+        "cropY": 50,
+        "cropZoom": 100
+      }
     },
     {
       "id": "deck2",
@@ -355,7 +386,16 @@
             "transparent": true
           }
         }
-      ]
+      ],
+      "photoBg": {
+        "enabled": true,
+        "dim": 45,
+        "blur": 0,
+        "source": "image",
+        "cropX": 50,
+        "cropY": 50,
+        "cropZoom": 100
+      }
     },
     {
       "id": "music",
@@ -531,7 +571,16 @@
           "w": 7,
           "h": 2
         }
-      ]
+      ],
+      "photoBg": {
+        "enabled": true,
+        "dim": 45,
+        "blur": 0,
+        "source": "image",
+        "cropX": 50,
+        "cropY": 50,
+        "cropZoom": 100
+      }
     },
     {
       "id": "world",
@@ -701,6 +750,14 @@
       "color": "#2dd4bf",
       "cmd": "/home/ncorrea/Projects/things/dotfiles/scripts/phonebox-opencode-usage",
       "toggle": false
+    },
+    {
+      "id": "orca-vm-refresh",
+      "label": "Refresh Orca VM sessions",
+      "icon": "monitor",
+      "color": "#2dd4bf",
+      "cmd": "/home/ncorrea/Projects/things/dotfiles/scripts/phonebox-orca-vm",
+      "toggle": false
     }
   ],
   "rules": [],
@@ -717,8 +774,8 @@
   "feeds": [],
   "photos": {
     "source": "folder",
-    "folder": "",
-    "subfolders": true,
+    "folder": "/home/ncorrea/Pictures/Phonebox/",
+    "subfolders": false,
     "immichUrl": "",
     "immichKey": "",
     "immichAlbum": "",
