@@ -501,30 +501,34 @@
           "x": 0,
           "y": 0,
           "w": 5,
-          "h": 6
+          "h": 6,
+          "options": {
+            "focus": 25,
+            "break": 5,
+            "longEvery": 4,
+            "longBreak": 15,
+            "sequence": "",
+            "rounds": 0,
+            "sound": true,
+            "soundVolume": 60,
+            "tapToStart": true
+          }
         },
         {
-          "id": "note",
-          "type": "note",
+          "id": "focushistory",
+          "type": "focushistory",
           "x": 5,
           "y": 0,
           "w": 7,
-          "h": 4,
-          "options": {
-            "text": "Today:\n• \n• \n• "
-          }
+          "h": 4
         },
         {
-          "id": "clock",
-          "type": "clock",
+          "id": "nextup",
+          "type": "nextup",
           "x": 5,
           "y": 4,
           "w": 7,
-          "h": 2,
-          "options": {
-            "status": false,
-            "weather": false
-          }
+          "h": 2
         }
       ]
     },
