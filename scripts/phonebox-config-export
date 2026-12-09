@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Snapshot the live PhoneBox config into the repo with tokens blanked.
+# Icons are already live: ~/.config/PhoneBox/icons symlinks to .config/PhoneBox/icons.
+set -euo pipefail
+
+repo=$(cd "$(dirname "$0")/.." && pwd)
+src=${1:-$HOME/.config/PhoneBox/config.json}
+out=$repo/.config/PhoneBox/config.json
+
+python3 - "$src" "$out" <<'PY'
+import json, re, sys
+
+src, out = sys.argv[1:3]
+secret = re.compile(r'token|secret|password|passwd|api_?key|apikey|access_?key|immichkey', re.I)
+
+def scrub(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, str) and secret.search(k):
+                o[k] = ''
+            else:
+                scrub(v)
+    elif isinstance(o, list):
+        for v in o:
+            scrub(v)
+
+cfg = json.load(open(src))
+scrub(cfg)
+json.dump(cfg, open(out, 'w'), indent=2, ensure_ascii=False)
+PY
+
+echo "wrote $out"
