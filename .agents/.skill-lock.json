@@ -29,6 +29,76 @@
       "sourceUrl": "https://github.com/plugin87/ux-ui-agent-skills.git",
       "updatedAt": "2026-12-04T13:43:05.311Z"
     },
+    "antislop": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.720Z",
+      "skillFolderHash": "ee357c8c6045f8cab570b2034c1f6aa73defb6ec",
+      "skillPath": "skills/antislop/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.720Z"
+    },
+    "antislop-code": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.727Z",
+      "skillFolderHash": "d426864e4c62427a9e88e0c888d3747fcea77ec6",
+      "skillPath": "skills/antislop-code/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.727Z"
+    },
+    "antislop-copywriting": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.731Z",
+      "skillFolderHash": "a020b43fb507dda349685fbcc274b1db3631883b",
+      "skillPath": "skills/antislop-copywriting/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.731Z"
+    },
+    "antislop-human": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.735Z",
+      "skillFolderHash": "6b47eed2919badd0870fabb40b2f8c2ed831ad69",
+      "skillPath": "skills/antislop-human/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.735Z"
+    },
+    "antislop-layoutmobile": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.738Z",
+      "skillFolderHash": "651391535f3c3c59c673456635259d9531d663d4",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.738Z"
+    },
+    "antislop-pixel": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.743Z",
+      "skillFolderHash": "03bfe67f495a248407ada0ac5a220895d36aa177",
+      "skillPath": "skills/antislop-pixel/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.743Z"
+    },
+    "antislop-ui": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "installedAt": "2026-12-07T14:23:30.745Z",
+      "skillFolderHash": "57ce37cfbd3c723bb74b9f6af3f45a0c1b447cf0",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-07T14:23:30.745Z"
+    },
     "api-and-interface-design": {
       "installMode": "copy",
       "installedAt": "2026-11-14T17:19:28.700Z",
@@ -187,16 +257,16 @@
       "updatedAt": "2026-12-04T14:15:27.715Z"
     },
     "domain-modeling": {
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
       "installMode": "copy",
       "installedAt": "2026-11-14T17:19:34.649Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
+      "skillFolderHash": "6e2e1a485c9806f700102f7da1a5b0fa8a851dda",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-01T18:43:14.085Z"
+      "updatedAt": "2026-12-07T13:17:49.638Z"
     },
     "find-skills": {
       "installedAt": "2026-11-05T15:03:27.306Z",
@@ -356,6 +426,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
       "updatedAt": "2026-11-22T21:55:28.554Z"
+    },
+    "stop-slop": {
+      "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "installedAt": "2026-12-07T13:51:11.302Z",
+      "skillFolderHash": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "skillPath": "SKILL.md",
+      "source": "hardikpandya/stop-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hardikpandya/stop-slop.git",
+      "updatedAt": "2026-12-07T13:51:11.302Z"
     },
     "surgical-patch": {
       "installedAt": "2026-11-05T14:47:27.613Z",
